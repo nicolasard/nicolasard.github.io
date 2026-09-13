@@ -38,6 +38,48 @@
         a {
           color: #0366d6;
         }
+        .photography {
+          margin-top: 2rem;
+        }
+        .photography-intro {
+          line-height: 1.6;
+        }
+        .photo-gallery {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem;
+          margin-top: 1.5rem;
+        }
+        .photo-gallery figure {
+          margin: 0;
+        }
+        .photo-gallery a {
+          display: block;
+          border-radius: 6px;
+        }
+        .photo-gallery a:focus-visible {
+          outline: 3px solid #0366d6;
+          outline-offset: 4px;
+        }
+        .photo-gallery img {
+          display: block;
+          width: 100%;
+          height: auto;
+          border-radius: 6px;
+        }
+        .photo-gallery figcaption {
+          margin-top: 0.6rem;
+          line-height: 1.5;
+        }
+        .photo-gallery time {
+          display: block;
+          font-size: 0.85rem;
+          color: #555;
+        }
+        @media (max-width: 600px) {
+          body { margin: 1.25rem; }
+          .photo-gallery { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -47,6 +89,7 @@
     <p>Hi, I'm Nicolas Ardison, a software architect from Argentina, currently living in southern Germany. Apart from my interest in software and payment security, I enjoy hiking in the forest and mountains, running, and I'm currently learning German.</p>
     <p>Although I studied Telecommunications Engineering, my entire professional career has been in software engineering. I have extensive experience in the payments industry—first in issuing, and more recently in acquiring.</p>
     <p>If you're interested in hiring me, you can find my CV <a href="./cv_english_2025.pdf">here</a>.</p>
+    <p><a href="#photography">Explore my photography</a></p>
     <div class="social-links">
         <h2>Connect with me</h2>
         <a href="https://www.linkedin.com/in/nicolas-ardison/" target="_blank">LinkedIn</a>
@@ -68,6 +111,49 @@
             <li><a href="https://github.com/nicolasard/SpringBatchStuff" target="_blank">Spring Batch Sandbox</a> - My personal sandbox for Spring Batch</li>
         </ul>
     </div>
+    <section id="photography" class="photography" aria-labelledby="photography-heading">
+        <h2 id="photography-heading">Photography</h2>
+        <p class="photography-intro">I'm learning photography with my Sony Alpha 6000. Here are my latest photos as I experiment, learn, and find new ways to see the world around me.</p>
+        <p>Select a photo to view it larger.</p>
+        <div class="photo-gallery">
+            <figure>
+                <a href="photos/web/DSC08096-1600.jpg">
+                    <img src="photos/web/DSC08096-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Fields and a village beneath wooded hills and a sky filled with clouds" />
+                </a>
+                <figcaption>Across the valley <time datetime="2026-08-30">30 August 2026</time></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC08094-1600.jpg">
+                    <img src="photos/web/DSC08094-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Rooftops and green trees overlooking a valley and forested ridge" />
+                </a>
+                <figcaption>A view through the green <time datetime="2026-08-30">30 August 2026</time></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC08056-1600.jpg">
+                    <img src="photos/web/DSC08056-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="A stone tower with pointed red roofs rising behind leafy branches" />
+                </a>
+                <figcaption>Above the treetops <time datetime="2026-08-19">19 August 2026</time></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC08055-1600.jpg">
+                    <img src="photos/web/DSC08055-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Red-roofed houses and stone towers along a hillside above dense trees" />
+                </a>
+                <figcaption>The town on the hillside <time datetime="2026-08-19">19 August 2026</time></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC01533-1600.jpg">
+                    <img src="photos/web/DSC01533-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="An arched covered bridge and riverside buildings reflected in still water in evening light" />
+                </a>
+                <figcaption>Evening reflections <time datetime="2026-07-23">23 July 2026</time></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC01504-1600.jpg">
+                    <img src="photos/web/DSC01504-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="A stone bridge over a river and low weir, framed by trees and old town buildings" />
+                </a>
+                <figcaption>By the river <time datetime="2026-07-20">20 July 2026</time></figcaption>
+            </figure>
+        </div>
+    </section>
 </div>
 <footer style="text-align: center; margin-top: 2rem; font-size: 0.9rem; color: #555;">
     handcrafted with <span style="color: black;">&#10084;</span> in Nürnberg
