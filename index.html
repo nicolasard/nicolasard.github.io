@@ -38,6 +38,87 @@
         a {
           color: #0366d6;
         }
+        .freelance {
+          display: grid;
+          grid-template-columns: 55% 45%;
+          margin-top: 2rem;
+          border: 1px solid #050505;
+          background: #fff;
+          color: #050505;
+          font-family: Inter, system-ui, sans-serif;
+        }
+        .freelance-copy {
+          padding: clamp(1.25rem, 3vw, 1.75rem);
+        }
+        .freelance h2 {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          font-size: clamp(1.6rem, 3.6vw, 2rem);
+          line-height: 1.08;
+          text-wrap: balance;
+        }
+        .freelance p {
+          margin: 0.8rem 0 1.25rem;
+          color: #626a73;
+          line-height: 1.5;
+          text-wrap: balance;
+        }
+        .freelance-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+        }
+        .freelance-actions a {
+          padding: 0.75rem 1rem;
+          border: 1px solid #050505;
+          color: #050505;
+          font-weight: 800;
+          text-decoration: none;
+        }
+        .freelance-actions a:first-child {
+          background: #050505;
+          color: #fff;
+        }
+        .freelance-actions a:is(:hover, :focus-visible) {
+          border-color: #0647c9;
+          background: #0647c9;
+          color: #fff;
+        }
+        .haus33-photo {
+          position: relative;
+        }
+        .haus33-photo img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .haus33-logo {
+          position: absolute;
+          bottom: 0.875em;
+          left: 0.875em;
+          display: grid;
+          grid-template-columns: 5em 2.625em;
+          border: 2px solid #050505;
+          background: #050505;
+          color: #fff;
+          text-align: center;
+          font-size: clamp(0.875rem, 4vw, 1.125rem);
+          font-weight: 900;
+          line-height: 2.25em;
+        }
+        .haus33-logo span {
+          border-left: 2px solid #fff;
+          background: #1769ff;
+          font-size: 1.06em;
+        }
+        @media (max-width: 700px) {
+          .freelance { grid-template-columns: 1fr; }
+          .haus33-photo { grid-row: 1; aspect-ratio: 2 / 1; }
+          .freelance-actions a { flex: 1 0 auto; padding-inline: 0.75rem; text-align: center; }
+        }
         .photography {
           margin-top: 2rem;
         }
@@ -89,7 +170,6 @@
     <p>Hi, I'm Nicolas Ardison, a software architect from Argentina, currently living in southern Germany. Apart from my interest in software and payment security, I enjoy hiking in the forest and mountains, running, and I'm currently learning German.</p>
     <p>Although I studied Telecommunications Engineering, my entire professional career has been in software engineering. I have extensive experience in the payments industry—first in issuing, and more recently in acquiring.</p>
     <p>If you're interested in hiring me, you can find my CV <a href="./cv_english_2025.pdf">here</a>.</p>
-    <p><a href="#photography">Explore my photography</a></p>
     <div class="social-links">
         <h2>Connect with me</h2>
         <a href="https://www.linkedin.com/in/nicolas-ardison/" target="_blank">LinkedIn</a>
@@ -152,6 +232,20 @@
                 </a>
                 <figcaption>By the river <time datetime="2026-07-20">20 July 2026</time></figcaption>
             </figure>
+        </div>
+    </section>
+    <section class="freelance" aria-labelledby="freelance-heading">
+        <div class="freelance-copy">
+            <h2 id="freelance-heading">Do you need a freelancer or a tailored system?</h2>
+            <p>I build custom software with HAUS33, from internal tools to client portals.</p>
+            <div class="freelance-actions">
+                <a href="mailto:nicolas.ard@gmail.com">Contact me</a>
+                <a href="https://haus33.com/" target="_blank" rel="noopener">Haus33.com <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="haus33-photo" aria-hidden="true">
+            <img src="haus33-team.webp" width="900" height="438" loading="lazy" decoding="async" alt="" />
+            <div class="haus33-logo">HAUS<span>33</span></div>
         </div>
     </section>
 </div>
