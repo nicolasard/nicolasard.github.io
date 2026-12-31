@@ -15,9 +15,28 @@
           max-width: 800px;
           margin: auto;
         }
-        img.profile {
-          width: 150px;
-          border-radius: 50%;
+        .about {
+          display: flex;
+          flex-direction: row-reverse;
+          align-items: center;
+          gap: 2rem;
+        }
+        .about h1 {
+          margin: 0;
+        }
+        .about p {
+          line-height: 1.5;
+          margin: 1rem 0 0;
+        }
+        .profile {
+          flex: none;
+          width: 34%;
+          height: auto;
+          aspect-ratio: 9 / 10;
+          object-fit: cover;
+          object-position: center 70%;
+          border-radius: 0 6px 6px 0;
+          mask-image: linear-gradient(to right, transparent, #000 24%);
         }
         .social-links a {
           margin-right: 1rem;
@@ -127,8 +146,8 @@
         }
         .photo-gallery {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.5rem;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.25rem 1rem;
           margin-top: 1.5rem;
         }
         .photo-gallery figure {
@@ -149,27 +168,40 @@
           border-radius: 6px;
         }
         .photo-gallery figcaption {
-          margin-top: 0.6rem;
-          line-height: 1.5;
+          margin-top: 0.5rem;
+          line-height: 1.4;
         }
-        .photo-gallery time {
+        .photo-gallery figcaption > time, .photo-location {
           display: block;
           font-size: 0.85rem;
           color: #555;
         }
+        .photo-gallery time {
+          white-space: nowrap;
+        }
+        @media (max-width: 760px) {
+          .about { display: flow-root; }
+          .profile { float: right; width: 38%; margin: 0 0 0.75rem 1rem; }
+        }
         @media (max-width: 600px) {
           body { margin: 1.25rem; }
-          .photo-gallery { grid-template-columns: 1fr; }
+          .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+          .photo-gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+          .photo-gallery figcaption { font-size: 0.9375rem; }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>About Me</h1>
-    <img class="profile" src="me.jpg" alt="Your Name" />
-    <p>Hi, I'm Nicolas Ardison, a software architect from Argentina, currently living in southern Germany. Apart from my interest in software and payment security, I enjoy hiking in the forest and mountains, running, and I'm currently learning German.</p>
-    <p>Although I studied Telecommunications Engineering, my entire professional career has been in software engineering. I have extensive experience in the payments industry—first in issuing, and more recently in acquiring.</p>
-    <p>If you're interested in hiring me, you can find my CV <a href="./cv_english_2025.pdf">here</a>.</p>
+    <div class="about">
+        <img class="profile" src="me.jpg" width="576" height="1024" alt="Nicolas Ardison with his camera" />
+        <div>
+            <h1>About Me</h1>
+            <p>Hi, I'm Nicolas Ardison, a software architect from Argentina, currently living in southern Germany. Apart from my interest in software and payment security, I enjoy hiking in the forest and mountains, running, and I'm currently learning German.</p>
+            <p>Although I studied Telecommunications Engineering, my entire professional career has been in software engineering. I have extensive experience in the payments industry—first in issuing, and more recently in acquiring.</p>
+            <p>If you're interested in hiring me, you can find my CV <a href="./cv_english_2025.pdf">here</a>.</p>
+        </div>
+    </div>
     <div class="social-links">
         <h2>Connect with me</h2>
         <a href="https://www.linkedin.com/in/nicolas-ardison/" target="_blank">LinkedIn</a>
@@ -231,6 +263,24 @@
                     <img src="photos/web/DSC01504-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="A stone bridge over a river and low weir, framed by trees and old town buildings" />
                 </a>
                 <figcaption>By the river <time datetime="2026-07-20">20 July 2026</time></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC00143-1600.jpg">
+                    <img src="photos/web/DSC00143-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="A streetlamp lights up falling snow as people cross the square in Nürnberg" />
+                </a>
+                <figcaption>Snowfall in the square <span class="photo-location">Nürnberg · <time datetime="2026-01-26">26 Jan 2026</time></span></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC00134-1600.jpg">
+                    <img src="photos/web/DSC00134-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Streetlights and the arches of a snowy bridge reflected in the river at dusk" />
+                </a>
+                <figcaption>Bridge at blue hour <span class="photo-location">Nürnberg · <time datetime="2026-01-26">26 Jan 2026</time></span></figcaption>
+            </figure>
+            <figure>
+                <a href="photos/web/DSC00130-1600.jpg">
+                    <img src="photos/web/DSC00130-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Tracks in fresh snow lead across a bridge toward a half-timbered house and a tower" />
+                </a>
+                <figcaption>Winter walk <span class="photo-location">Nürnberg · <time datetime="2026-01-26">26 Jan 2026</time></span></figcaption>
             </figure>
         </div>
     </section>
